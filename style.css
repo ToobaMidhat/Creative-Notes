@@ -1,0 +1,110 @@
+:root {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+    --note-bg: white;
+}
+
+body.dark {
+    --bg-color: #181818;
+    --text-color: #fff;
+    --note-bg: #242424;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+#searchInput {
+    padding: 8px;
+}
+
+#notesContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.note-card {
+    background: var(--note-bg);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    word-wrap: break-word;
+    overflow: hidden;
+    border: 3px solid transparent;
+    position: relative;
+    transform: scale(0.95);
+    opacity: 0;
+    animation: fadeInUp 0.4s forwards;
+}
+
+.note-card h3 {
+    margin: 0 0 5px;
+}
+
+.note-card p {
+    font-size: 0.9rem;
+}
+
+/* Delete button */
+.delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: red;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.note-card:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.note-card.opening {
+    animation: openNote 0.4s ease forwards;
+}
+
+@keyframes openNote {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}

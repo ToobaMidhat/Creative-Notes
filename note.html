@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create/Edit Note</title>
+    <link rel="stylesheet" href="note.css">
+</head>
+<body>
+    <div class="editor">
+        <input type="text" id="noteTitle" placeholder="Note title...">
+        
+        <div class="color-picker">
+            <label>Choose Note Color:</label>
+            <input type="color" id="noteColor" value="#4cafef">
+        </div>
+        
+        <textarea id="noteContent" placeholder="Write your note here (Markdown supported)..."></textarea>
+        
+        <div class="image-upload">
+            <label>Upload Image:</label>
+            <input type="file" id="imageInput" accept="image/*">
+        </div>
+
+        <div id="preview"></div>
+
+        <button id="saveNoteBtn">💾 Save Note</button>
+    </div>
+
+    <script src="marked.min.js"></script>
+    <script src="note.js"></script>
+</body>
+</html>

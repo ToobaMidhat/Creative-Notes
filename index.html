@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>📝 Creative Notes</h1>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search notes...">
+            <button id="darkModeToggle">🌙 Dark Mode</button>
+            <button id="addNoteBtn">➕ Add Note</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="notesContainer"></div>
+    </main>
+
+    <script src="marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

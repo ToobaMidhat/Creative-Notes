@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.editor {
+    max-width: 800px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea {
+    height: 200px;
+    padding: 10px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+textarea:focus {
+    border-color: #4cafef;
+}
+
+#preview {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    min-height: 100px;
+    transition: transform 0.3s ease;
+}
+
+#preview:hover {
+    transform: scale(1.02);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
